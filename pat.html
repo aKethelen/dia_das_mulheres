@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Minha Campeã 🥉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Bandeira lésbica */
+      --lesbian-1: #d52d00;
+      --lesbian-2: #ff9a56;
+      --lesbian-3: #ffffff;
+      --lesbian-4: #d362a4;
+      --lesbian-5: #a30262;
+
+      /* Apoio visual */
+      --rose-light: #fff4f8;
+      --lavender: #f2e8ff;
+      --ink: #5c395a;
+      --ink-soft: #7d5c76;
+      --gold: #f7c96f;
+      --shadow: 0 20px 50px rgba(126, 58, 110, 0.16);
+      --shadow-strong: 0 30px 80px rgba(126, 58, 110, 0.24);
+      --glass: rgba(255, 255, 255, 0.34);
+      --glass-border: rgba(255, 255, 255, 0.5);
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      color: var(--ink);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.65), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.45), transparent 25%),
+        linear-gradient(180deg,
+          #fff1f6 0%,
+          #ffe6d6 20%,
+          #fff5dd 38%,
+          #ffe8f4 58%,
+          #f2d8f0 78%,
+          #edd8ff 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(213,45,0,0.12), transparent 18%),
+        radial-gradient(circle at 90% 10%, rgba(255,154,86,0.15), transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(163,2,98,0.12), transparent 18%),
+        radial-gradient(circle at 20% 85%, rgba(211,98,164,0.12), transparent 18%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      animation: twinkle 5s linear infinite;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        transform: translateY(0) scale(0.9);
+        opacity: 0.15;
+      }
+      50% {
+        transform: translateY(-16px) scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    .float-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.22;
+      animation: rise 10s linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(30px) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.22;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 94%);
+      margin: 0 auto;
+      padding: 42px 0 50px;
+    }
+
+    .scene-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 34px;
+      padding: 28px;
+      box-shadow: var(--shadow-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.32), transparent 36%),
+        linear-gradient(315deg, rgba(255,255,255,0.14), transparent 30%);
+      pointer-events: none;
+    }
+
+    .top-area {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+      background: linear-gradient(
+        90deg,
+        var(--lesbian-1),
+        var(--lesbian-2),
+        var(--lesbian-4),
+        var(--lesbian-5)
+      );
+      box-shadow: 0 10px 25px rgba(163, 2, 98, 0.22);
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.1;
+      color: #7a2d63;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .scene {
+      position: relative;
+      height: 650px;
+      margin-bottom: 28px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top center, rgba(255,255,255,0.6), transparent 28%),
+        linear-gradient(180deg,
+          #ffdfe9 0%,
+          #ffe6d3 22%,
+          #fff1dc 43%,
+          #fce6f0 67%,
+          #efdaf6 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255,255,255,0.5), transparent 20%),
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.35), transparent 18%);
+      pointer-events: none;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.62), rgba(255,255,255,0.12) 55%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.8);
+      border-radius: 999px;
+      filter: blur(0.2px);
+      z-index: 1;
+      box-shadow: 0 8px 20px rgba(255,255,255,0.25);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: inherit;
+    }
+
+    .cloud1 {
+      width: 120px;
+      height: 36px;
+      top: 82px;
+      left: 80px;
+      animation: cloudMove 20s linear infinite;
+    }
+
+    .cloud1::before {
+      width: 50px;
+      height: 50px;
+      left: 14px;
+      top: -20px;
+    }
+
+    .cloud1::after {
+      width: 58px;
+      height: 58px;
+      right: 14px;
+      top: -25px;
+    }
+
+    .cloud2 {
+      width: 150px;
+      height: 40px;
+      top: 130px;
+      right: 120px;
+      animation: cloudMove 24s linear infinite reverse;
+    }
+
+    .cloud2::before {
+      width: 55px;
+      height: 55px;
+      left: 18px;
+      top: -20px;
+    }
+
+    .cloud2::after {
+      width: 65px;
+      height: 65px;
+      right: 14px;
+      top: -28px;
+    }
+
+    @keyframes cloudMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(0); }
+    }
+
+    .ground-glow {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.25), transparent 62%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ramp-zone {
+      position: absolute;
+      left: 58px;
+      bottom: 42px;
+      width: 500px;
+      height: 500px;
+      z-index: 3;
+      filter: drop-shadow(0 20px 30px rgba(80, 35, 45, 0.18));
+    }
+
+    .track {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      bottom: 0;
+      z-index: 1;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .skater-img {
+      position: absolute;
+      width: 108px;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      transform-origin: center center;
+      animation: skateDown 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 12px 10px rgba(77, 25, 54, 0.2));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    @keyframes skateDown {
+      0% {
+        left: -18px;
+        top: 64px;
+        transform: rotate(-10deg) scale(1);
+      }
+      18% {
+        left: 16px;
+        top: 48px;
+        transform: rotate(-18deg) scale(1.01);
+      }
+      34% {
+        left: 72px;
+        top: 72px;
+        transform: rotate(6deg) scale(1.015);
+      }
+      52% {
+        left: 154px;
+        top: 148px;
+        transform: rotate(18deg) scale(1.02);
+      }
+      72% {
+        left: 255px;
+        top: 262px;
+        transform: rotate(31deg) scale(1.02);
+      }
+      88% {
+        left: 360px;
+        top: 374px;
+        transform: rotate(42deg) scale(1.01);
+      }
+      100% {
+        left: 448px;
+        top: 402px;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    .medal-stars {
+      position: absolute;
+      left: 455px;
+      top: 155px;
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+      font-size: 20px;
+      animation: sparklePulse 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 120, 0.7));
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    .letter-zone {
+      position: absolute;
+      right: 40px;
+      bottom: 28px;
+      width: 370px;
+      z-index: 6;
+      perspective: 1200px;
+    }
+
+    .click-tip {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #9a2f69;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 6px rgba(255,255,255,0.7);
+      letter-spacing: 0.2px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.32), rgba(255,255,255,0.12)),
+        linear-gradient(135deg, #ffd8c8, #fff4db, #ffe0ef, #efdbff);
+      box-shadow: 0 18px 35px rgba(122, 45, 99, 0.18);
+      border: 1px solid rgba(255,255,255,0.42);
+      overflow: hidden;
+    }
+
+    .env-back::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.3) 50%, transparent 55%);
+      opacity: 0.5;
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 0 0 20px 20px;
+      background:
+        linear-gradient(
+          135deg,
+          var(--lesbian-1),
+          var(--lesbian-2),
+          var(--lesbian-3),
+          var(--lesbian-4),
+          var(--lesbian-5)
+        );
+      clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+      box-shadow: inset 0 -8px 12px rgba(0,0,0,0.08);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 125px;
+      z-index: 4;
+      background:
+        linear-gradient(135deg, var(--lesbian-1), var(--lesbian-5));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.7s ease, filter 0.4s ease;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.08);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 88px;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffd3e7 35%, #d13b8d 100%);
+      box-shadow: 0 10px 18px rgba(163,2,98,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      transition: opacity 0.25s ease;
+    }
+
+    .letter-paper {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 16px;
+      height: 205px;
+      z-index: 2;
+      border-radius: 16px;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, #fffdfb 0%, #fff8f2 100%);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.08),
+        inset 0 0 0 1px rgba(255, 225, 235, 0.65);
+      transition: transform 0.7s ease, height 0.7s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mini-title {
+      font-weight: 800;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #9a2f69;
+      margin-bottom: 12px;
+    }
+
+    .photo-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid white;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    .paper-text {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+      filter: brightness(1.08);
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+    }
+
+    .envelope.open .letter-paper {
+      transform: translateY(-295px) scale(1.03);
+      height: 470px;
+      overflow-y: auto;
+      z-index: 6;
+      box-shadow:
+        0 26px 48px rgba(122, 45, 99, 0.18),
+        inset 0 0 0 1px rgba(255, 225, 235, 0.65);
+    }
+
+    .main-letter {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.9));
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      line-height: 1.9;
+      overflow: hidden;
+    }
+
+    .main-letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(
+        90deg,
+        var(--lesbian-1),
+        var(--lesbian-2),
+        var(--lesbian-3),
+        var(--lesbian-4),
+        var(--lesbian-5)
+      );
+    }
+
+    .main-letter h2 {
+      font-size: 1.7rem;
+      color: #8a2c66;
+      margin-bottom: 16px;
+    }
+
+    .main-letter p {
+      font-size: 1.03rem;
+      color: #64455f;
+      margin-bottom: 14px;
+    }
+
+    .highlight {
+      color: #b43779;
+      font-weight: 800;
+    }
+
+    .final-line {
+      margin-top: 20px;
+      font-weight: 800;
+      color: #c04386;
+      font-size: 1.13rem;
+    }
+
+    .decor-line {
+      width: 90px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lesbian-2), var(--lesbian-4));
+      margin: 16px 0 22px;
+    }
+
+    @media (max-width: 980px) {
+      .scene {
+        height: 880px;
+      }
+
+      .ramp-zone {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 290px;
+        width: 420px;
+        height: 420px;
+      }
+
+      .medal-stars {
+        left: 58%;
+        top: 170px;
+      }
+
+      .letter-zone {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: 95%;
+        padding: 24px 0 34px;
+      }
+
+      .scene-card {
+        padding: 18px;
+        border-radius: 26px;
+      }
+
+      .scene {
+        height: 760px;
+        border-radius: 24px;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .ramp-zone {
+        width: 305px;
+        height: 305px;
+        bottom: 315px;
+      }
+
+      .skater-img {
+        width: 76px;
+      }
+
+      @keyframes skateDown {
+        0% {
+          left: -14px;
+          top: 40px;
+          transform: rotate(-10deg);
+        }
+        18% {
+          left: 8px;
+          top: 28px;
+          transform: rotate(-18deg);
+        }
+        34% {
+          left: 42px;
+          top: 45px;
+          transform: rotate(6deg);
+        }
+        52% {
+          left: 92px;
+          top: 92px;
+          transform: rotate(18deg);
+        }
+        72% {
+          left: 152px;
+          top: 160px;
+          transform: rotate(31deg);
+        }
+        88% {
+          left: 214px;
+          top: 228px;
+          transform: rotate(42deg);
+        }
+        100% {
+          left: 272px;
+          top: 244px;
+          transform: rotate(0deg);
+        }
+      }
+
+      .medal-stars {
+        left: 220px;
+        top: 138px;
+        font-size: 16px;
+      }
+
+      .letter-zone {
+        width: 92%;
+      }
+
+      .envelope {
+        height: 220px;
+      }
+
+      .letter-paper {
+        height: 188px;
+      }
+
+      .photo-grid img {
+        height: 82px;
+      }
+
+      .envelope.open .letter-paper {
+        transform: translateY(-245px) scale(1.01);
+        height: 420px;
+      }
+
+      .main-letter {
+        padding: 24px 20px;
+      }
+
+      .main-letter h2 {
+        font-size: 1.45rem;
+      }
+
+      .main-letter p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" loop>
+    <source src="te-amo-sem-culpa.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <div class="sparkles" id="sparkles"></div>
+  <div class="float-hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="scene-card">
+      <div class="top-area">
+        <span class="badge">Dia da Mulher 2026 🌸</span>
+        <h1>Para a minha eterna campeã</h1>
+        <p class="subtitle">
+          Um pedacinho do meu amor em forma de código, nas cores que lembram a sua força,
+          a sua beleza e tudo o que faz você ser tão inesquecível.
+        </p>
+      </div>
+
+      <div class="scene">
+        <div class="sun-glow"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="ground-glow"></div>
+
+        <div class="ramp-zone">
+          <img src="rampa.png" alt="Rampa" class="track" />
+          <img src="patins.png" alt="Patinadora" class="skater-img" />
+        </div>
+
+        <div class="medal-stars">✨ 🥉 ✨</div>
+
+        <div class="letter-zone">
+          <p class="click-tip">clique para abrir sua cartinha ♡</p>
+
+          <div class="envelope" id="envelope" onclick="abrirCarta()">
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-front"></div>
+            <div class="seal">❤</div>
+
+            <div class="letter-paper">
+              <p class="mini-title">Nosso pódio particular 🥉❤</p>
+
+              <div class="photo-grid">
+                <img src="moto.jpeg" alt="Foto 1">
+                <img src="flores.jpeg" alt="Foto 2">
+                <img src="nos.jpeg" alt="Foto 3">
+                <img src="festa.jpeg" alt="Foto 4">
+                <img src="flor.jpeg" alt="Foto 5">
+              </div>
+
+              <p class="paper-text">
+                “Você brilha em cada curva que faz na pista e também em cada pedacinho da minha vida.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-letter">
+        <h2>Oi, meu amorzin!</h2>
+        <div class="decor-line"></div>
+
+        <p>
+          Eu queria estar aí agora para te abraçar forte, olhar nos teus olhos e dizer o quanto eu tenho
+          <span class="highlight">orgulho de você</span>. Ver você conquistando esse <strong>3º lugar 🥉</strong>
+          me enche de admiração, porque eu sei que por trás de cada conquista tua existe coragem, esforço,
+          coração e uma luz que é só sua. Sei que cada medalha carrega histórias que o pódio não conta: 
+          histórias de coragem, de quedas invisíveis e de um coração que nunca desiste.
+        </p>
+
+        <p>
+          Fiquei olhando para esse código que fiz e pensei muito na trajetória dos teus patins. A vida, 
+          assim como essa rampa, é feita de inclinações acentuadas. Às vezes, a descida é veloz e assustadora, 
+          e o equilíbrio exige tudo de nós. Mas o que eu mais admiro em você é a forma como você encara a 
+          gravidade: você não apenas desce, você transforma o abismo em arte. Você brilha em cada curva, 
+          e mesmo quando a velocidade do mundo parece te pressionar, você mantém a doçura que só quem é 
+          gigante por dentro consegue ter. <strong>Eu amo te assistir patinar!</strong>
+        </p>
+
+        <p>
+          Hoje é dia da mulher e eu penso no quanto a vida foi generosa comigo ao te colocar no meu caminho. 
+          Você é força sem deixar de ser delicada, é intensidade sem perder a ternura. Admiro a forma como 
+          você corre atrás dos seus sonhos, lidando com dias intensos e cansaços que ninguém vê. Tu é linda 
+          de todo jeito, meu amor... linda até chorando, porque até na sua vulnerabilidade existe uma 
+          verdade que me inspira a ser alguém melhor.
+        </p>
+
+        <p>
+          Embora o mundo não seja exatamente uma 'fábrica de realizar desejos', você foi o pedido que a vida 
+          resolveu me entregar da forma mais bonita e real possível. Essa medalha pode ser de bronze, mas no 
+          meu peito você ocupa o lugar mais alto de um pódio que não cabe em metal nenhum. No pódio montado 
+          pelo meu coração desde que te vi pela primeira vez, você nunca saiu do primeiro lugar.
+        </p>
+
+        <p>
+          E não precisa ter medo de eu te deixar pelo caminho ou te perder de vista na pista. Não esquece 
+          que eu também já estive do lado de cá do esporte; no atletismo, eu aprendi que a vitória não é 
+          só sobre velocidade, é sobre <strong>resistência</strong>. E se a vida for uma prova de fundo, 
+          eu tenho fôlego de sobra para correr ao seu lado, respeitando o seu ritmo e segurando a sua mão 
+          em cada curva. Eu sei o que é o cansaço de um atleta, e é por isso que o meu maior troféu é ser 
+          o teu porto seguro. 🏆
+        </p>
+
+        <p>
+          Que o seu dia seja leve e que você se sinta celebrada e profundamente abraçada por mim. 
+          Estou aqui para tudo, em todas as retas e em todas as curvas.
+        </p>
+
+        <p>Eu te amo imenso.</p>
+
+        <p class="final-line">
+          Não importa a medalha — para mim, você é, e sempre será, o meu ouro. 🥇✨
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Função para abrir a carta e gerenciar a música
+    function abrirCarta() {
+      const envelope = document.getElementById('envelope');
+      const musica = document.getElementById('musica');
+      
+      envelope.classList.toggle('open');
+      
+      if (envelope.classList.contains('open')) {
+        musica.play().catch(e => {
+          console.log("Autoplay bloqueado. Tente clicar novamente ou interagir com a página primeiro.");
+        });
+      } else {
+        musica.pause();
+      }
+    }
+
+    const sparklesContainer = document.getElementById("sparkles");
+    const sparkleEmojis = ["✨", "🧡", "🤍", "💖", "🌸"];
+
+    for (let i = 0; i < 55; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.textContent = sparkleEmojis[i % sparkleEmojis.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.fontSize = (Math.random() * 10 + 12) + "px";
+      s.style.animationDelay = (Math.random() * 5) + "s";
+      s.style.animationDuration = (Math.random() * 3 + 3.5) + "s";
+      sparklesContainer.appendChild(s);
+    }
+
+    const heartsContainer = document.getElementById("hearts");
+    const hearts = ["❤", "♡", "💗", "💞"];
+
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = hearts[i % hearts.length];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.bottom = (-Math.random() * 100) + "px";
+      h.style.animationDelay = (Math.random() * 8) + "s";
+      h.style.animationDuration = (Math.random() * 4 + 8) + "s";
+      h.style.fontSize = (Math.random() * 10 + 14) + "px";
+      heartsContainer.appendChild(h);
+    }
+  </script>
+</body>
+</html>
